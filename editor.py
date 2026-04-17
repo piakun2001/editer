@@ -399,6 +399,23 @@ class TextEditor(QMainWindow):
         """Handle encoding change"""
         self.current_encoding = encoding
 
+    def load_file_from_path(self, file_path):
+        """Load a file from the given path (called from command line)"""
+        if os.path.isfile(file_path):
+            try:
+                detected_encoding = self.detect_encoding(file_path)
+                with open(file_path, 'r', encoding=detected_encoding) as file:
+                    self.text_edit.setText(file.read())
+                self.current_file = file_path
+                self.current_encoding = detected_encoding
+                self.encoding_combo.blockSignals(True)
+                self.encoding_combo.setCurrentText(detected_encoding)
+                self.encoding_combo.blockSignals(False)
+                self.setWindowTitle(f"Simple Text Editor - {os.path.basename(file_path)}")
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Failed to open file:\n{str(e)}")
+        else:
+            QMessageBox.warning(self, "Warning", f"File not found: {file_path}")
 
 
 class ReplaceDialog(QDialog):
@@ -476,6 +493,12 @@ class ReplaceDialog(QDialog):
 def main():
     app = QApplication(sys.argv)
     editor = TextEditor()
+    
+    # Check if a file path is provided as command line argument
+    if len(sys.argv) > 1:
+        file_path = sys.argv[1]
+        editor.load_file_from_path(file_path)
+    
     editor.show()
     sys.exit(app.exec_())
 
