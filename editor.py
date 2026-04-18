@@ -1,3 +1,6 @@
+# Author: Hideki Hirano (Japan)
+# Contact: piakun2001@gmail.com
+
 import sys
 import os
 import re
@@ -5,10 +8,10 @@ from PyQt5.QtWidgets import (
     QApplication, QMainWindow, QPlainTextEdit, QVBoxLayout, QWidget,
     QFileDialog, QMessageBox, QMenuBar, QMenu, QDialog, QLabel,
     QLineEdit, QPushButton, QCheckBox, QHBoxLayout, QSpinBox, QComboBox,
-    QStatusBar
+    QStatusBar, QStyle
 )
 from PyQt5.QtCore import Qt, QRect, QSize
-from PyQt5.QtGui import QColor, QPainter, QTextDocument, QFont
+from PyQt5.QtGui import QColor, QPainter, QTextDocument, QFont, QIcon
 
 
 class WhitespaceVisualizer(QPlainTextEdit):
@@ -91,7 +94,9 @@ class TextEditor(QMainWindow):
 
     def init_ui(self):
         """Initialize the user interface"""
-        self.setWindowTitle("Simple Text Editor")
+        self.setWindowTitle("Hirashu Editor")
+        # Set a standard application icon
+        self.setWindowIcon(QApplication.style().standardIcon(QStyle.SP_TitleBarMenuButton))
         self.setGeometry(100, 100, 800, 600)
 
         # Create the text editor widget
@@ -238,7 +243,7 @@ class TextEditor(QMainWindow):
             return
         self.text_edit.clear()
         self.current_file = None
-        self.setWindowTitle("Simple Text Editor")
+        self.setWindowTitle("Hirashu Editor")
 
     def open_file(self):
         """Open a file"""
@@ -263,7 +268,7 @@ class TextEditor(QMainWindow):
                 self.encoding_combo.blockSignals(True)
                 self.encoding_combo.setCurrentText(detected_encoding)
                 self.encoding_combo.blockSignals(False)
-                self.setWindowTitle(f"Simple Text Editor - {os.path.basename(file_path)}")
+                self.setWindowTitle(f"Hirashu Editor - {os.path.basename(file_path)}")
             except Exception as e:
                 QMessageBox.critical(self, "Error", f"Failed to open file:\n{str(e)}")
 
@@ -311,7 +316,7 @@ class TextEditor(QMainWindow):
                 file.write(self.text_edit.toPlainText())
             self.current_file = file_path
             self.current_encoding = encoding
-            self.setWindowTitle(f"Simple Text Editor - {os.path.basename(file_path)}")
+            self.setWindowTitle(f"Hirashu Editor - {os.path.basename(file_path)}")
             QMessageBox.information(self, "Success", f"File saved successfully as {encoding}!")
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to save file:\n{str(e)}")
@@ -345,9 +350,11 @@ class TextEditor(QMainWindow):
         QMessageBox.information(
             self,
             "About",
-            "Simple Text Editor v1.0\n\n"
+            "Hirashu Editor v1.0\n\n"
             "A lightweight text editor built with PyQt5.\n"
-            "No installation required!"
+            "No installation required!\n\n"
+            "Author: Hideki Hirano (Japan)\n"
+            "Contact: piakun2001@gmail.com"
         )
 
     def toggle_whitespace(self):
@@ -411,7 +418,7 @@ class TextEditor(QMainWindow):
                 self.encoding_combo.blockSignals(True)
                 self.encoding_combo.setCurrentText(detected_encoding)
                 self.encoding_combo.blockSignals(False)
-                self.setWindowTitle(f"Simple Text Editor - {os.path.basename(file_path)}")
+                self.setWindowTitle(f"Hirashu Editor - {os.path.basename(file_path)}")
             except Exception as e:
                 QMessageBox.critical(self, "Error", f"Failed to open file:\n{str(e)}")
         else:
